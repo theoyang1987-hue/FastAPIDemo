@@ -35,6 +35,10 @@ def create_app(database_url: str | None = None) -> FastAPI:
         allow_headers=["*"],
     )
 
+    @application.get("/")
+    def root() -> dict[str, str]:
+        return {"service": "AI Commerce Products API", "status": "ok"}
+
     @application.get("/health", response_model=HealthResponse)
     def health() -> HealthResponse:
         return HealthResponse(status="ok")
@@ -56,4 +60,3 @@ def create_app(database_url: str | None = None) -> FastAPI:
 
 
 app = create_app()
-

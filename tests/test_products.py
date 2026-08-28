@@ -16,6 +16,13 @@ def test_health(tmp_path: Path) -> None:
     assert response.json() == {"status": "ok"}
 
 
+def test_root_is_compatible_with_existing_load_balancer_health_check(tmp_path: Path) -> None:
+    with make_client(tmp_path) as client:
+        response = client.get("/")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
+
+
 def test_product_list(tmp_path: Path) -> None:
     with make_client(tmp_path) as client:
         response = client.get("/products")
